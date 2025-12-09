@@ -1,5 +1,6 @@
 package it.unibo.es1;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -7,7 +8,8 @@ import java.util.List;
  */
 public class LogicsImpl implements Logics {
 
-    private static final String ERROR_MESSAGE = "Unimplemented method";
+    private List<Slot> slots;
+    private int size;
 
     /**
      * Constructor.
@@ -15,7 +17,11 @@ public class LogicsImpl implements Logics {
      * @param size the size of the logics
      */
     public LogicsImpl(final int size) {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        this.size = size;
+        this.slots = new ArrayList<>();
+        for(int i = 0; i < size; i++){
+            this.slots.add(new Slot());
+        }
     }
 
     /**
@@ -23,7 +29,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public int size() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        return this.size;
     }
 
     /**
@@ -31,7 +37,9 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public List<Integer> values() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        List<Integer> out = new ArrayList<>();
+        slots.forEach(b -> out.add(b.getAmount()));
+        return out;
     }
 
     /**
@@ -39,7 +47,9 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public List<Boolean> enabledStates() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        List<Boolean> out = new ArrayList<>();
+        slots.forEach(b -> out.add(b.isOn()));
+        return out;
     }
 
     /**
@@ -47,7 +57,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public int hit(final int elem) {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        return slots.get(elem).hit();
     }
 
     /**
@@ -55,7 +65,10 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public String result() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        String out = "<<";
+        slots.forEach(s -> out.concat(s.getAmount() + ((slots.indexOf(s)<slots.size()-1) ? "|" : "")));
+        out.concat(">>");
+        return out;  
     }
 
     /**
@@ -63,6 +76,41 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public boolean toQuit() {
-        throw new UnsupportedOperationException(ERROR_MESSAGE);
+        int tmp = 0;
+        for(Slot s : slots) {
+            if(tmp == 0) {
+                tmp = s.getAmount();
+            } else if(s.getAmount() != tmp) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private final class Slot {
+        private int amount;
+        private boolean on;
+
+        private Slot() {
+            this.amount = 0;
+            this.on = true;
+        }
+
+        private int getAmount() {
+            return this.amount;
+        }
+
+        private boolean isOn() {
+            return this.on;
+        }
+
+        private int hit() {
+            this.amount++;
+            if(this.amount == size) {
+                this.on = false;
+            }
+            return this.amount;
+        }
+
     }
 }
