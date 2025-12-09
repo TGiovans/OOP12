@@ -19,7 +19,7 @@ public class LogicsImpl implements Logics {
     public LogicsImpl(final int size) {
         this.size = size;
         this.slots = new ArrayList<>();
-        for (int i = 0; i < size*size; i++) {
+        for (int i = 0; i < size * size; i++) {
             this.slots.add(new Box());
         }
     }
@@ -47,16 +47,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public String hit(final int elem) {
-        return (slots.get(elem).hit()) ? "*" : " ";
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String result() {
-        String out = "";
-        return out;
+        return slots.get(elem).hit() ? "*" : " ";
     }
 
     /**

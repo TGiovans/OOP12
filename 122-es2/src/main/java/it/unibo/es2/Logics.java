@@ -26,15 +26,10 @@ public interface Logics {
      *
      * @param elem the box to de/activate
      * 
+     * @return the String connected to the current state of the box
+     * 
      */
     String hit(int elem);
-
-    /**
-     * Returns the current state as a string.
-     *
-     * @return the current state as a string
-     */
-    String result();
 
     /**
      * True if it is time to quit (i.e., a row or column is fully active).
