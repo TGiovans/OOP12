@@ -8,8 +8,8 @@ import java.util.List;
  */
 public class LogicsImpl implements Logics {
 
-    private List<Slot> slots;
-    private int size;
+    private final List<Slot> slots;
+    private final int size;
 
     /**
      * Constructor.
@@ -19,7 +19,7 @@ public class LogicsImpl implements Logics {
     public LogicsImpl(final int size) {
         this.size = size;
         this.slots = new ArrayList<>();
-        for(int i = 0; i < size; i++){
+        for (int i = 0; i < size; i++) {
             this.slots.add(new Slot());
         }
     }
@@ -37,7 +37,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public List<Integer> values() {
-        List<Integer> out = new ArrayList<>();
+        final List<Integer> out = new ArrayList<>();
         slots.forEach(b -> out.add(b.getAmount()));
         return out;
     }
@@ -47,7 +47,7 @@ public class LogicsImpl implements Logics {
      */
     @Override
     public List<Boolean> enabledStates() {
-        List<Boolean> out = new ArrayList<>();
+        final List<Boolean> out = new ArrayList<>();
         slots.forEach(b -> out.add(b.isOn()));
         return out;
     }
@@ -66,11 +66,11 @@ public class LogicsImpl implements Logics {
     @Override
     public String result() {
         String out = "<<";
-        for(Slot s : this.slots) {
-            out = out.concat(s.getAmount() + ((slots.indexOf(s)<slots.size()-1) ? "|" : ""));
+        for (final Slot s : this.slots) {
+            out = out.concat(s.getAmount() + ((slots.indexOf(s) < slots.size() - 1) ? "|" : ""));
         }
         out = out.concat(">>");
-        return out;  
+        return out;
     }
 
     /**
@@ -79,10 +79,10 @@ public class LogicsImpl implements Logics {
     @Override
     public boolean toQuit() {
         int tmp = 0;
-        for(Slot s : slots) {
-            if(tmp == 0) {
+        for (final Slot s : slots) {
+            if (slots.indexOf(s) == 0) {
                 tmp = s.getAmount();
-            } else if(s.getAmount() != tmp) {
+            } else if (s.getAmount() != tmp) {
                 return false;
             }
         }
@@ -108,7 +108,7 @@ public class LogicsImpl implements Logics {
 
         private int hit() {
             this.amount++;
-            if(this.amount == size) {
+            if (this.amount == size) {
                 this.on = false;
             }
             return this.amount;
