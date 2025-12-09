@@ -66,8 +66,10 @@ public class LogicsImpl implements Logics {
     @Override
     public String result() {
         String out = "<<";
-        slots.forEach(s -> out.concat(s.getAmount() + ((slots.indexOf(s)<slots.size()-1) ? "|" : "")));
-        out.concat(">>");
+        for(Slot s : this.slots) {
+            out = out.concat(s.getAmount() + ((slots.indexOf(s)<slots.size()-1) ? "|" : ""));
+        }
+        out = out.concat(">>");
         return out;  
     }
 
