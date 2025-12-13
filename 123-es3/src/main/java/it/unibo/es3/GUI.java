@@ -49,7 +49,10 @@ public final class GUI extends JFrame {
                     final var pos = new Pair<>(j, i);
                     cells.get(pos.x() + pos.y() * width).setText(logics.show(pos));
                 }
-        } 
+            }
+            if (this.logics.canExit()) {
+                System.exit(0);
+            } 
         });
         this.getContentPane().add(advanceButton, BorderLayout.SOUTH);
         pack();

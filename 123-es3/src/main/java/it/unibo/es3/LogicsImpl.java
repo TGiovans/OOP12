@@ -37,7 +37,6 @@ public class LogicsImpl implements Logic {
     @Override
     public void expand() {
         final List<Pair<Integer, Integer>> newadd = new ArrayList<>();
-        System.out.println(filled.toString());
         for (Pair<Integer, Integer> pos : filled) {
             for (int i = Math.max(pos.x() - 1, 0); i <= Math.min(pos.x() + 1, size - 1); i++) {
                 for (int j = Math.max(pos.y() - 1, 0); j <= Math.min(pos.y() + 1, size - 1); j++) {
@@ -53,8 +52,7 @@ public class LogicsImpl implements Logic {
 
     @Override
     public boolean canExit() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'canExit'");
+        return spots.indexOf(" ") == -1;
     }
 
 }
