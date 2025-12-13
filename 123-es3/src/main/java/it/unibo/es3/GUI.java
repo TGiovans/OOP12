@@ -18,7 +18,7 @@ public final class GUI extends JFrame {
     @Serial
     private static final long serialVersionUID = 1L;
     private final List<JButton> cells = new ArrayList<>();
-    private final Logic logics;
+    private final transient Logic logics;
 
     /**
      * Constructor.
@@ -51,7 +51,7 @@ public final class GUI extends JFrame {
                 }
             }
             if (this.logics.canExit()) {
-                System.exit(0);
+                dispose();
             } 
         });
         this.getContentPane().add(advanceButton, BorderLayout.SOUTH);

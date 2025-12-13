@@ -1,17 +1,30 @@
 package it.unibo.es3;
 
-import java.security.AllPermission;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class LogicsImpl implements Logic {
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+
+/**
+ * An implementation of the logic controller.
+ */
+public final class LogicsImpl implements Logic {
 
     private static final int START_POINTS = 3;
     private final List<String> spots = new ArrayList<>();
     private final List<Pair<Integer, Integer>> filled = new ArrayList<>();
     private final int size;
 
+    /**
+     * Creates a controller to handle the core of the program.
+     * 
+     * @param size the size of the board.
+     */
+    @SuppressFBWarnings(
+        value = "DMI_RANDOM_USED_ONLY_ONCE",
+        justification = "Needed behavior requires potential single-use random variable."
+    )
     public LogicsImpl(final int size) {
         this.size = size;
         final Random rng = new Random(System.currentTimeMillis());
@@ -19,10 +32,10 @@ public class LogicsImpl implements Logic {
             spots.add(" ");
         }
         for (int i = 0; i < START_POINTS; i++) {
-            int next = rng.nextInt(size * size);
-            if (spots.get(next).equals(" ")) {
+            final int next = rng.nextInt(size * size);
+            if (" ".equals(spots.get(next))) {
                 spots.set(next, "*");
-                filled.add(new Pair<Integer,Integer>(next % size, next / size));
+                filled.add(new Pair<>(next % size, next / size));
             } else {
                 i--;
             }
@@ -30,19 +43,19 @@ public class LogicsImpl implements Logic {
     }
 
     @Override
-    public String show(Pair<Integer, Integer> pos) {
+    public String show(final Pair<Integer, Integer> pos) {
         return spots.get(pos.y() * this.size + pos.x());
     }
 
     @Override
     public void expand() {
         final List<Pair<Integer, Integer>> newadd = new ArrayList<>();
-        for (Pair<Integer, Integer> pos : filled) {
+        for (final Pair<Integer, Integer> pos : filled) {
             for (int i = Math.max(pos.x() - 1, 0); i <= Math.min(pos.x() + 1, size - 1); i++) {
                 for (int j = Math.max(pos.y() - 1, 0); j <= Math.min(pos.y() + 1, size - 1); j++) {
-                    if (spots.get(j * size + i).equals(" ")) {
-                        newadd.add(new Pair<Integer, Integer>(i, j));
-                        spots.set(j * size + i,"*");
+                    if (" ".equals(spots.get(j * size + i))) {
+                        newadd.add(new Pair<>(i, j));
+                        spots.set(j * size + i, "*");
                     }
                 }
             }
