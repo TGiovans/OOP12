@@ -42,7 +42,15 @@ public final class GUI extends JFrame {
             }
         }
         final JButton advanceButton = new JButton(">");
-        advanceButton.addActionListener(e -> this.logics.expand());
+        advanceButton.addActionListener(e -> {
+            this.logics.expand();
+            for (int i = 0; i < width; i++) {
+                for (int j = 0; j < width; j++) {
+                    final var pos = new Pair<>(j, i);
+                    cells.get(pos.x() + pos.y() * width).setText(logics.show(pos));
+                }
+        } 
+        });
         this.getContentPane().add(advanceButton, BorderLayout.SOUTH);
         pack();
         this.setVisible(true);
